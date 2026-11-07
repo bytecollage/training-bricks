@@ -125,7 +125,9 @@ h2 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacin
 .num { font-variant-numeric: tabular-nums; }
 
 header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
-.pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+/* Without the title, a page with no device pills has nothing in the header: no empty row */
+header:has(> .pills.hidden) { display: none; }
 .pill {
   display: inline-flex; align-items: center; gap: 6px; min-height: 0; font-weight: 500; cursor: pointer;
   padding: 4px 10px; border-radius: 999px; font-size: 13px;
@@ -313,6 +315,8 @@ tr.done td { color: var(--muted); }
 .ztable i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; }
 .sidebar { position: fixed; inset: 0 auto 0 0; width: var(--sidebar-w); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 12px 8px; background: var(--surface); border-right: 1px solid var(--border); z-index: 10; }
 .nav-group { display: grid; gap: 6px; }
+/* The app's icon at the top of the sidebar, apart from the buttons below it */
+.nav-logo { display: block; width: 44px; height: 44px; margin-bottom: 10px; }
 /* Optional and contextual buttons: fill the space between the top and bottom groups, from its top */
 .nav-context { flex: 1; align-content: start; }
 .sidebar button { border: 0; background: transparent; min-height: 44px; padding: 0; color: var(--muted); display: grid; place-items: center; border-radius: 10px; }

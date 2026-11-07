@@ -17,6 +17,7 @@
 <body>
 <nav class="sidebar" role="tablist" aria-orientation="vertical">
   <div class="nav-group">
+    <img class="nav-logo" src="icons/icon.svg" alt="Brickwise" width="44" height="44">
     <button role="tab" id="nav-home" data-i18n-label="nav.home" aria-selected="true" aria-label="Home" title="Home"><bw-icon name="home"></bw-icon></button>
     <button role="tab" id="nav-workouts" data-i18n-label="nav.workouts" aria-selected="false" aria-label="Training library" title="Training library"><bw-icon name="library"></bw-icon></button>
   </div>
@@ -33,7 +34,6 @@
 </nav>
 <main>
   <header>
-    <h1>Brickwise</h1>
     <!-- Device pills: the treadmill on Run, the smart trainer on Ride, the HRM on both; menus drawn from the driver registry -->
     <div class="pills hidden" id="devicePills">
       <button class="pill" id="pillTreadmill" popovertarget="menuTreadmill" title="Connect or disconnect a treadmill" data-i18n-title="header.treadmillHelp">Treadmill</button>
