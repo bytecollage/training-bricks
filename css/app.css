@@ -315,8 +315,8 @@ tr.done td { color: var(--muted); }
 .ztable i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; }
 .sidebar { position: fixed; inset: 0 auto 0 0; width: var(--sidebar-w); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; padding: 12px 8px; background: var(--surface); border-right: 1px solid var(--border); z-index: 10; }
 .nav-group { display: grid; gap: 6px; }
-/* The app's icon at the top of the sidebar, apart from the buttons below it */
-.nav-logo { display: block; width: 44px; height: 44px; margin-bottom: 10px; }
+/* The app's icon at the top of the sidebar: a cell as tall as a button, so it keeps their spacing */
+.nav-logo { width: 34px; height: 34px; margin: 5px auto; }
 /* Optional and contextual buttons: fill the space between the top and bottom groups, from its top */
 .nav-context { flex: 1; align-content: start; }
 .sidebar button { border: 0; background: transparent; min-height: 44px; padding: 0; color: var(--muted); display: grid; place-items: center; border-radius: 10px; }
