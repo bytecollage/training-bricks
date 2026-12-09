@@ -9,7 +9,7 @@ import { rideCalories } from './fit.js';
  * A ride (sport 'ride', samples with power and cadence) is a Biking activity
  * whose points carry cadence and watts (TPX extension).
  */
-export function buildTcx(samples, { name = 'Brickwise run', sport = 'run' } = {}) {
+export function buildTcx(samples, { name = 'Training Bricks run', sport = 'run' } = {}) {
   const ride = sport === 'ride';
   if (!samples.length) throw new Error('No samples to export');
 

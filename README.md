@@ -1,10 +1,10 @@
-# Brickwise
+# Training Bricks
 
 Runs your Intervals.icu workouts on a treadmill or a smart trainer over Bluetooth, straight from the browser. It controls the NordicTrack EXP 5i and any FTMS treadmill (speed and incline) and any FTMS smart trainer (ERG watts). Speed or watts can follow your heart rate, guarded by DFA α1. When you finish, it uploads the activity to Intervals.icu.
 
 **Live app:** https://training-bricks.github.io/ · **Documentation:** [wiki](https://github.com/training-bricks/training-bricks.github.io/wiki)
 
-> Brickwise is an independent project, not affiliated with iFIT Inc. NordicTrack and iFit are trademarks of their respective owners.
+> Training Bricks is an independent project, not affiliated with iFIT Inc. NordicTrack and iFit are trademarks of their respective owners.
 
 ## Features
 
@@ -31,7 +31,7 @@ It is a static page with no backend of its own. Web Bluetooth only works over HT
 
 ```bash
 git clone https://github.com/training-bricks/training-bricks.github.io.git
-cd brickwise
+cd training-bricks.github.io
 npm start            # python3 tools/serve.py 8000; open http://localhost:8000
 ```
 
@@ -88,7 +88,7 @@ More in the [User guide](https://github.com/training-bricks/training-bricks.gith
 
 ## References
 
-Open-source projects consulted while building Brickwise:
+Open-source projects consulted while building Training Bricks:
 
 | Repository | What it contributed |
 |---|---|

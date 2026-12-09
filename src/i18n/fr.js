@@ -15,7 +15,7 @@ export default {
   'header.hrmHelp': 'Connecter un cardiofréquencemètre (HRM)',
 
   // footer
-  'footer.disclaimer': 'Brickwise est un projet indépendant, sans lien ni soutien d’aucun fabricant d’équipement. Toutes les marques appartiennent à leurs propriétaires respectifs.',
+  'footer.disclaimer': 'Training Bricks est un projet indépendant, sans lien ni soutien d’aucun fabricant d’équipement. Toutes les marques appartiennent à leurs propriétaires respectifs.',
 
   // common
   'common.loading': 'Chargement…',
@@ -154,7 +154,7 @@ export default {
   'zoneCheck.dismiss': 'Ignorer',
   'tests.vtRide': '{hr} bpm à {w} W',
   'profile.useVt2Ride': 'Utiliser VT2 comme LTHR ({hr}) et FTP en intérieur ({w} W)',
-  'profile.testsHelpRide': 'À vélo, VT2 remplace votre LTHR et votre FTP en intérieur dans Brickwise seulement. Intervals.icu garde ses réglages de cyclisme : modifiez-les aussi là-bas, sinon Refresh rétablira ses valeurs. VT2 est une estimation de la FTP, pas un test de FTP.',
+  'profile.testsHelpRide': 'À vélo, VT2 remplace votre LTHR et votre FTP en intérieur dans Training Bricks seulement. Intervals.icu garde ses réglages de cyclisme : modifiez-les aussi là-bas, sinon Refresh rétablira ses valeurs. VT2 est une estimation de la FTP, pas un test de FTP.',
   'recover.unfinished': 'Séance inachevée : {name}, {time}. Reprenez-la en pause, ou terminez-la ici en gardant ce qui a été enregistré.',
   'recover.finished': 'Séance terminée non envoyée : {name}, {time}.',
   'recover.continue': 'Continuer',

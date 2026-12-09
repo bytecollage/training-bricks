@@ -29,7 +29,7 @@ export function log(kind, text) {
 /** Startup: wires the Debug tab. */
 export function initDebug() {
   sessionEvents.on('log', ({ kind, text }) => log(kind, text));
-  $('btnLogDownload').onclick = () => download(`brickwise-log-${Date.now()}.txt`, logLines.join('\n'), 'text/plain');
+  $('btnLogDownload').onclick = () => download(`training-bricks-log-${Date.now()}.txt`, logLines.join('\n'), 'text/plain');
 }
 
 // What the connected devices report

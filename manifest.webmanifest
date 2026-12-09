@@ -1,6 +1,6 @@
 {
-  "name": "Brickwise",
-  "short_name": "Brickwise",
+  "name": "Training Bricks",
+  "short_name": "Training Bricks",
   "description": "Treadmill and smart trainer control over Web Bluetooth, with Intervals.icu workouts",
   "id": "./",
   "start_url": "./",

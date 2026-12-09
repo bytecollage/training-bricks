@@ -3,19 +3,52 @@
  * localStorage (a session's samples, #36). Every operation is optional: with
  * IndexedDB blocked or missing, get gives undefined and writes are skipped.
  */
-const DB = 'brickwise';
+const DB = 'training-bricks';
 const STORE = 'kv';
+
+const OLD_DB = 'brickwise'; // the app's former name
 
 let opening = null;
 let database = null;
 function open() {
   opening ??= new Promise((resolve, reject) => {
+    let created = false;
     const req = indexedDB.open(DB, 1);
-    req.onupgradeneeded = () => req.result.createObjectStore(STORE);
-    req.onsuccess = () => { database = req.result; resolve(database); };
+    req.onupgradeneeded = () => { created = true; req.result.createObjectStore(STORE); };
+    req.onsuccess = () => {
+      database = req.result;
+      (created ? migrateFrom(OLD_DB, database) : Promise.resolve()).then(() => resolve(database));
+    };
     req.onerror = () => reject(req.error);
   });
   return opening;
+}
+
+/** Copies the entries of the database the app used under its former name, then deletes it. Never fails. */
+function migrateFrom(name, target) {
+  return new Promise((resolve) => {
+    const req = indexedDB.open(name);
+    req.onupgradeneeded = () => req.transaction.abort(); // it did not exist: do not create it
+    req.onerror = () => resolve();
+    req.onsuccess = () => {
+      const old = req.result;
+      const done = () => { old.close(); indexedDB.deleteDatabase(name); resolve(); };
+      try {
+        const src = old.transaction(STORE, 'readonly').objectStore(STORE);
+        const keys = src.getAllKeys();
+        const values = src.getAll();
+        values.onsuccess = () => {
+          const dst = target.transaction(STORE, 'readwrite');
+          keys.result.forEach((k, i) => dst.objectStore(STORE).put(values.result[i], k));
+          dst.oncomplete = done;
+          dst.onerror = dst.onabort = done;
+        };
+        values.onerror = done;
+      } catch {
+        done();
+      }
+    };
+  });
 }
 
 /** With the database open a write starts at once and commits right away: on pagehide there is no later. */

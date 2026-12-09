@@ -1,6 +1,6 @@
 # Device drivers
 
-Every treadmill, smart trainer and sensor Brickwise talks to is a **driver**: a folder with the code that speaks its protocol and a **descriptor** (`index.js`) that says what it is, how to find it and what it can do. The session engine and the screens only use the common interface, so a new brand or model never touches them. Simulators are drivers too (`debugOnly`), which is how development and tests run without hardware.
+Every treadmill, smart trainer and sensor Training Bricks talks to is a **driver**: a folder with the code that speaks its protocol and a **descriptor** (`index.js`) that says what it is, how to find it and what it can do. The session engine and the screens only use the common interface, so a new brand or model never touches them. Simulators are drivers too (`debugOnly`), which is how development and tests run without hardware.
 
 ```
 src/devices/
