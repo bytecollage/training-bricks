@@ -1,11 +1,11 @@
 /**
- * Raw access to localStorage (or sessionStorage) under the brickwise.
+ * Raw access to localStorage (or sessionStorage) under the training-bricks.
  * prefix. Only lib/settings.js uses it: the rest of the app goes through the
  * settings list there. Every setting is optional: if storage is blocked
  * (private mode, policies) reads return the fallback and writes are skipped.
  */
 
-const PREFIX = 'brickwise.';
+const PREFIX = 'training-bricks.';
 const area = (store) => (store === 'session' ? sessionStorage : localStorage);
 
 export function loadJson(key, fallback = null, store) {

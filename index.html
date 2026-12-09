@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Brickwise</title>
+  <title>Training Bricks</title>
   <!-- Installable app (PWA): manifest, icons and the browser bar color; sw.js is registered by src/main.js -->
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -12,7 +12,7 @@
   <meta name="theme-color" content="#161a20" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="css/app.css">
   <!-- Saved color palette before the first paint (setting "theme" in src/lib/settings.js; src/ui/config.js keeps it in sync) -->
-  <script>try { const t = localStorage.getItem('brickwise.theme'); if (t && t !== 'system') document.documentElement.dataset.theme = t; } catch { /* optional */ }</script>
+  <script>try { const t = localStorage.getItem('training-bricks.theme'); if (t && t !== 'system') document.documentElement.dataset.theme = t; } catch { /* optional */ }</script>
 </head>
 <body>
 <nav class="sidebar" role="tablist" aria-orientation="vertical">
@@ -33,7 +33,7 @@
 </nav>
 <main>
   <header>
-    <h1>Brickwise</h1>
+    <h1>Training Bricks</h1>
     <!-- Device pills: the treadmill on Run, the smart trainer on Ride, the HRM on both; menus drawn from the driver registry -->
     <div class="pills hidden" id="devicePills">
       <button class="pill" id="pillTreadmill" popovertarget="menuTreadmill" title="Connect or disconnect a treadmill" data-i18n-title="header.treadmillHelp">Treadmill</button>
@@ -54,18 +54,20 @@
   </section>
 
   <!-- The pages (pages/*.html) go here, loaded by src/lib/pages.js -->
-  <footer class="note footer" data-i18n="footer.disclaimer">Brickwise is an independent project, not affiliated with or endorsed by any equipment manufacturer. All trademarks belong to their respective owners.</footer>
+  <footer class="note footer" data-i18n="footer.disclaimer">Training Bricks is an independent project, not affiliated with or endorsed by any equipment manufacturer. All trademarks belong to their respective owners.</footer>
 </main>
 
 <script>
-  // The app used to be called Treadwise: its saved settings move to the new
-  // keys once, before the modules read them (keys listed in src/lib/settings.js).
+  // The app used to be called Treadwise, then Brickwise: its saved settings move
+  // to the new keys once, before the modules read them (keys listed in src/lib/settings.js).
   try {
     for (const store of [localStorage, sessionStorage]) {
-      for (const old of Object.keys(store).filter((k) => k.startsWith('treadwise.'))) {
-        const key = 'brickwise.' + old.slice('treadwise.'.length);
-        if (store.getItem(key) === null) store.setItem(key, store.getItem(old));
-        store.removeItem(old);
+      for (const prefix of ['brickwise.', 'treadwise.']) {
+        for (const old of Object.keys(store).filter((k) => k.startsWith(prefix))) {
+          const key = 'training-bricks.' + old.slice(prefix.length);
+          if (store.getItem(key) === null) store.setItem(key, store.getItem(old));
+          store.removeItem(old);
+        }
       }
     }
   } catch { /* storage blocked: nothing to move */ }
@@ -75,9 +77,9 @@
   // (setting "loadRetry" in src/lib/settings.js, cleared once the app starts).
   function appLoadFailed() {
     let tries = 0;
-    try { tries = Number(sessionStorage.getItem('brickwise.loadRetry') || 0); } catch { tries = 2; }
+    try { tries = Number(sessionStorage.getItem('training-bricks.loadRetry') || 0); } catch { tries = 2; }
     if (tries < 2) {
-      try { sessionStorage.setItem('brickwise.loadRetry', String(tries + 1)); } catch { /* no retry */ }
+      try { sessionStorage.setItem('training-bricks.loadRetry', String(tries + 1)); } catch { /* no retry */ }
       location.reload();
       return;
     }

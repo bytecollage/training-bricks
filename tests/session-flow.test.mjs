@@ -84,7 +84,7 @@ test('flow: a warm-up ramp ends once HR holds the top of Z1', () => {
 });
 
 test('flow (#10): a short HR dip does not justify a rise; a long one does', () => {
-  // Replayed through Brickwise's own CSV export
+  // Replayed through Training Bricks's own CSV export
   const series = (dip) => Array.from({ length: 260 }, (_, s) => ({
     elapsed: s, distance: s * 2.5, speed: 9, incline: 1,
     hr: s >= 200 && s < 200 + dip ? 137 : 142,

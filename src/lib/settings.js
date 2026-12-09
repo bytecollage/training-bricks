@@ -1,6 +1,6 @@
 /**
  * Every setting the app stores, in one list. Keys are saved with the
- * brickwise. prefix (see lib/storage.js); a name that is not listed here
+ * training-bricks. prefix (see lib/storage.js); a name that is not listed here
  * throws, so a typo cannot quietly create a new setting.
  *
  * type: 'json' (objects, arrays) or 'text'; fallback: the value when unset;

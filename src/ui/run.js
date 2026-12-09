@@ -96,7 +96,7 @@ function uploadMeta() {
   const dev = app.state.devices.treadmill;
   return {
     name: session.event ? `${session.event.name} (treadmill)` : 'Treadmill run',
-    description: `${dev?.info?.name || dev?.descriptor?.name || 'Treadmill'} controlled by Brickwise. Base incline ${$('wIncline').value}%. Pace ${$('wPosition').selectedOptions[0].text.toLowerCase()} within the zone.`,
+    description: `${dev?.info?.name || dev?.descriptor?.name || 'Treadmill'} controlled by Training Bricks. Base incline ${$('wIncline').value}%. Pace ${$('wPosition').selectedOptions[0].text.toLowerCase()} within the zone.`,
     device_name: dev?.descriptor?.name ?? 'Treadmill',
   };
 }

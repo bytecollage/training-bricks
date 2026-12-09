@@ -15,7 +15,7 @@ export default {
   'header.hrmHelp': 'Connect a heart rate monitor (HRM)',
 
   // footer
-  'footer.disclaimer': 'Brickwise is an independent project, not affiliated with or endorsed by any equipment manufacturer. All trademarks belong to their respective owners.',
+  'footer.disclaimer': 'Training Bricks is an independent project, not affiliated with or endorsed by any equipment manufacturer. All trademarks belong to their respective owners.',
 
   // common
   'common.loading': 'Loading…',
@@ -157,7 +157,7 @@ export default {
   'zoneCheck.dismiss': 'Dismiss',
   'tests.vtRide': '{hr} bpm at {w} W',
   'profile.useVt2Ride': 'Use VT2 as LTHR ({hr}) and indoor FTP ({w} W)',
-  'profile.testsHelpRide': 'On the bike, VT2 replaces your LTHR and indoor FTP in Brickwise only. Intervals.icu keeps its cycling settings: update them there too, or Refresh will bring its values back. VT2 is an estimate of FTP, not a test of it.',
+  'profile.testsHelpRide': 'On the bike, VT2 replaces your LTHR and indoor FTP in Training Bricks only. Intervals.icu keeps its cycling settings: update them there too, or Refresh will bring its values back. VT2 is an estimate of FTP, not a test of it.',
   'recover.unfinished': 'Unfinished session: {name}, {time}. Continue it paused, or end it here and keep what was recorded.',
   'recover.finished': 'Finished session not uploaded: {name}, {time}.',
   'recover.continue': 'Continue',

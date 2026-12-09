@@ -1,5 +1,5 @@
 /**
- * Feeds a session exported as CSV by Brickwise (export/csv.js) back into the
+ * Feeds a session exported as CSV by Training Bricks (export/csv.js) back into the
  * engine, one row per second, to reproduce what happened in a real session.
  */
 

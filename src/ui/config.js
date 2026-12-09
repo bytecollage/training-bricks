@@ -1,6 +1,6 @@
 /**
  * Configuration tab: color palette, language and the session summary on
- * uploads, kept in localStorage (brickwise.theme, brickwise.lang; 'system'
+ * uploads, kept in localStorage (training-bricks.theme, training-bricks.lang; 'system'
  * follows the browser's language). The palette is also applied by the
  * inline script in index.html before the page paints, to avoid a flash.
  */

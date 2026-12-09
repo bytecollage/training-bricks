@@ -245,19 +245,19 @@ export function wireSessionButtons(el, { sport, endNote, upload, note }) {
   el.csv.onclick = () => {
     el.menu.hidePopover();
     if (!session.samples.length) return;
-    download(`brickwise-${fileStamp()}.csv`, samplesToCsv(session.samples), 'text/csv');
+    download(`training-bricks-${fileStamp()}.csv`, samplesToCsv(session.samples), 'text/csv');
     session.exported = true;
   };
   const fitFile = (meta) => buildFit(session.samples, { sport, steps: session.steps, name: meta.name, deviceName: meta.device_name });
   el.fit.onclick = () => {
     el.menu.hidePopover();
-    download(`brickwise-${fileStamp()}.fit`, fitFile(upload()), 'application/vnd.ant.fit');
+    download(`training-bricks-${fileStamp()}.fit`, fitFile(upload()), 'application/vnd.ant.fit');
     session.exported = true;
   };
   el.tcx.onclick = () => {
     el.menu.hidePopover();
     const tcx = buildTcx(session.samples, { name: upload().name, sport });
-    download(`brickwise-${fileStamp()}.tcx`, tcx, 'application/vnd.garmin.tcx+xml');
+    download(`training-bricks-${fileStamp()}.tcx`, tcx, 'application/vnd.garmin.tcx+xml');
     session.exported = true;
   };
 
@@ -267,7 +267,7 @@ export function wireSessionButtons(el, { sport, endNote, upload, note }) {
     try {
       const meta = upload();
       const data = await intervals.uploadFit(fitFile(meta), {
-        ...meta, description: uploadDescription(meta.description, session, { summary: settings.get('uploadSummary') }), external_id: `brickwise-${session.startedAt}`, paired_event_id: session.event?.id,
+        ...meta, description: uploadDescription(meta.description, session, { summary: settings.get('uploadSummary') }), external_id: `training-bricks-${session.startedAt}`, paired_event_id: session.event?.id,
       });
       const id = data.id || data.activities?.[0]?.id;
       session.uploaded = true;

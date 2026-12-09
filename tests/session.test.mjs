@@ -35,7 +35,7 @@ test('HR control: α1 below VT1 slows aerobic steps even with HR in range', () =
   assert.equal(hrSlope([{ elapsed: 1, hr: 140 }]), 0);
 });
 
-// #10: cases from the Z2 HR run of 2026-10-28 (brickwise-2026-10-28T1414.csv).
+// #10: cases from the Z2 HR run of 2026-10-28 (training-bricks-2026-10-28T1414.csv).
 // Z2 135–150, HR-target step; before the fix every one of them asked for the deltas noted.
 const z2run = { mode: 'target', lo: 135, hi: 150, hrAdjust: 0, aim: AEROBIC_AIM };
 

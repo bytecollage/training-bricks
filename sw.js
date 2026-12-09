@@ -1,13 +1,16 @@
 /**
- * Service worker: makes Brickwise installable and lets it open without a
+ * Service worker: makes Training Bricks installable and lets it open without a
  * connection. Network first, so a new version is used as soon as it is
  * published; the cached copy is only the fallback. Only this site's files:
  * Intervals.icu requests go straight to the network.
  */
-const CACHE = 'brickwise';
+const CACHE = 'training-bricks';
 
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (e) => e.waitUntil(Promise.all([
+  self.clients.claim(),
+  caches.delete('brickwise'), // the cache under the app's former name
+])));
 
 self.addEventListener('fetch', (e) => {
   const req = e.request;

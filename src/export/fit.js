@@ -183,7 +183,7 @@ export function buildFit(samples, { sport = 'run', steps = [], name = null, devi
   const device = (index, product) => w.message(MSG.deviceInfo, [
     [253, UINT32, fitTime(start)], [0, UINT8, index], [2, UINT16, MANUFACTURER_DEVELOPMENT], [4, UINT16, 1], [27, STRING, product],
   ]);
-  device(0, 'Brickwise');
+  device(0, 'Training Bricks');
   if (deviceName) device(1, deviceName);
   w.message(MSG.sport, [[0, ENUM, fitSport], [1, ENUM, subSport], [3, STRING, name ?? (ride ? 'Ride' : 'Run')]]);
 
