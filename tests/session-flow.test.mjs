@@ -84,7 +84,7 @@ test('flow: a warm-up ramp ends once HR holds the top of Z1', () => {
 });
 
 test('flow (#10): a short HR dip does not justify a rise; a long one does', () => {
-  // Replayed through Brickwise's own CSV export
+  // Replayed through Training Bricks's own CSV export
   const series = (dip) => Array.from({ length: 260 }, (_, s) => ({
     elapsed: s, distance: s * 2.5, speed: 9, incline: 1,
     hr: s >= 200 && s < 200 + dip ? 137 : 142,
@@ -204,6 +204,60 @@ test('flow: a step starts where the last step in its zone ended; a zone not run 
   const plain = startSession({ steps: [step(2, 8, Z2, { duration: 60 }), step(2, 8.5, Z2, { duration: 60 })] });
   plain.run(62, { speed: 7 });
   assert.equal(plain.speeds().at(-1).speed, 8.5, 'no HR: the plan stands');
+});
+
+test('flow: reps and rests with a pace of their own start from their plan; a 1 min rep has no cap (2026-11-10)', () => {
+  const rep = runStep({ label: 'Rep', speedStart: 10, speedEnd: 10, duration: 60, zone: 4, zoneStart: 4, zoneEnd: 4, hr: { lo: 159, hi: 168, mode: 'cap' } });
+  const rest = runStep({ label: 'Rest', speedStart: 7, speedEnd: 7, duration: 120, zone: 1, zoneStart: 1, zoneEnd: 1, hr: { lo: 0, hi: 134, mode: 'cap' } });
+  const h = startSession({ steps: [rep, rest, rep, rest, rep, rest], hrOn: true });
+  const starts = [];
+  for (let i = 0; i < 3; i++) {
+    h.run(2, { hr: 176 });
+    starts.push(h.session.target);
+    h.run(58, { hr: 176 });                               // HR over the cap the whole rep
+    h.run(2, { hr: 160 });
+    starts.push(h.session.target);
+    h.run(118, { hr: 160 });                              // and over Z1 the whole rest, level: it comes down
+  }
+  assert.deepEqual(starts, [10, 7, 10, 7, 10, 7]);
+  const inReps = h.speeds().filter((x) => [0, 180, 360].some((t) => x.at > t + 1 && x.at < t + 60));
+  assert.deepEqual(inReps, [], 'no cap in a 1 min rep');
+  assert.ok(h.speeds().some((x) => x.at > 61 && x.at < 180 && x.speed < 7), 'a rest with HR level over Z1 still slows down');
+});
+
+test('flow: a rest does not slow down while HR is still coming down from the rep (2026-11-10)', () => {
+  const rest = runStep({ label: 'Rest', speedStart: 7, speedEnd: 7, duration: 300, zone: 1, zoneStart: 1, zoneEnd: 1, hr: { lo: 0, hi: 134, mode: 'cap' } });
+  const h = startSession({ steps: [rest], hrOn: true });
+  h.run(120, { hr: (t) => 175 - 0.12 * t });              // 7 bpm/min down, still over Z1
+  assert.equal(h.speeds().length, 1, 'HR falling: the rest is working');
+  h.run(120, { hr: 160 });                                // level over Z1
+  assert.ok(h.speeds().at(-1).speed < 7);
+});
+
+test('flow: the cool-down starts where the last step in its zone ended, not at the slower rest before it (2026-11-10)', () => {
+  const warmup = runStep({ label: 'Warm-up', speedStart: 8.5, speedEnd: 8.5, duration: 300, zone: 2, zoneStart: 2, zoneEnd: 2, hr: { lo: 135, hi: 150, mode: 'cap' } });
+  const rest = runStep({ label: 'Rest', speedStart: 5, speedEnd: 5, duration: 120, zone: 1, zoneStart: 1, zoneEnd: 1, hr: { lo: 0, hi: 134, mode: 'cap' } });
+  const cool = runStep({ label: 'Cool-down', cooldown: true, speedStart: 8, speedEnd: 8, duration: 300, zone: 2, zoneStart: 2, zoneEnd: 2, hr: { ...Z2, mode: 'target' } });
+  const h = startSession({ steps: [warmup, rest, cool], hrOn: true });
+  h.run(300, { hr: 160 });                                // over the cap: the warm-up comes down
+  const ended = h.session.samples.at(-1).target;
+  assert.ok(ended < 8 && ended > 5, `warm-up ended at ${ended}`);
+  h.run(122, { hr: 130 });
+  assert.equal(h.session.stepIdx, 2);
+  assert.equal(h.session.target, ended, 'from the warm-up, the last Z2');
+  assert.equal(h.session.stats.cooldownFrom, ended);
+});
+
+test('flow: once HR has taken all it may from a step, the athlete is told, once by voice (2026-11-10)', () => {
+  const cues = [];
+  const h = startSession({ steps: [runStep({ speedStart: 8.5, speedEnd: 8.5, duration: 900, hr: { lo: 135, hi: 150, mode: 'cap' } })], hrOn: true });
+  runner.events.on('cue', (c) => cues.push(c.kind));     // the emitter has no off: a test listening later only adds
+  h.run(300, { hr: 158 });
+  assert.equal(h.session.hrAdjust, -2);
+  assert.equal(h.session.hrAtLimit, true);
+  assert.deepEqual(cues.filter((k) => k === 'hr-limit'), ['hr-limit']);
+  h.run(60, { hr: 140 });                                 // HR back under: the note goes away
+  assert.equal(h.session.hrAtLimit, false);
 });
 
 test('csv (#10): step, HR range, HR adjustment and the reason of each change', () => {
@@ -618,4 +672,41 @@ test('flow (2026-11-05): a ride step under 20 s asks the trainer for the quick r
   h.run(80);
   const asked = h.sent.filter((x) => x.power != null).map(({ power, quick }) => [power, quick]);
   assert.deepEqual(asked, [[120, false], [197, true], [120, false]]);
+});
+
+test('flow: ⏸ slows the belt down and pauses it; the session stays paused while it slows, and START on the console resumes it', () => {
+  const h = startSession({ steps: [runStep({ duration: 600, speedStart: 6, speedEnd: 6 })] });
+  h.run(60, { speed: 6 });
+  h.runner.pause();
+  assert.equal(h.session.state, 'paused');
+  assert.equal(h.session.stats.pauses, 1);
+  assert.equal(h.runner.resume(), false, 'a belt does not start from the page');
+  const t0 = h.sent.length;
+  h.run(30, { speed: 6 });                                // still slowing down: not a restart
+  assert.equal(h.session.state, 'paused');
+  assert.equal(h.session.totalElapsed, 60, 'the pause does not count');
+  assert.deepEqual(h.sent.slice(t0).filter((x) => x.speed != null).map((x) => x.speed), [5.5, 5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1, 0.8]);
+  assert.ok(h.sent.at(-1).pause, 'then the belt pauses');
+  h.run(5, { speed: 0 });
+  h.run(3, { speed: 1 });                                 // START on the console
+  assert.equal(h.session.state, 'running');
+  assert.equal(h.session.held, false);
+  assert.equal(h.sent.at(-1).speed, 6, 'the step\'s speed goes again');
+  assert.equal(h.session.stepIdx, 0, 'same step');
+  assert.ok(h.session.stepElapsed > 60);
+});
+
+test('flow: ■ after ⏸ goes on with the slow-down under way, from where it is', () => {
+  const h = startSession({ steps: [runStep({ duration: 600, speedStart: 6, speedEnd: 6 })] });
+  h.run(60, { speed: 6 });
+  h.runner.pause();
+  h.run(5, { speed: 6 });
+  const last = h.sent.filter((x) => x.speed != null).at(-1).speed;
+  h.runner.endSession('ended');
+  assert.equal(h.session.state, 'done');
+  const t0 = h.sent.length;
+  h.run(30, { speed: 6 });
+  const after = h.sent.slice(t0).filter((x) => x.speed != null).map((x) => x.speed);
+  assert.ok(after[0] < last, `no jump back up: ${last} → ${after}`);
+  assert.equal(h.sent.filter((x) => x.pause).length, 1);
 });

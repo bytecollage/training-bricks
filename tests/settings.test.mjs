@@ -21,10 +21,10 @@ function withStores(fn) {
   try { fn(local, session); } finally { delete globalThis.localStorage; delete globalThis.sessionStorage; }
 }
 
-test('settings: json and text round-trip under the brickwise. prefix', () => withStores((local) => {
+test('settings: json and text round-trip under the training-bricks. prefix', () => withStores((local) => {
   settings.set('profile', { lthr: 168 });
   assert.deepEqual(settings.get('profile'), { lthr: 168 });
-  assert.equal(local.getItem('brickwise.profile'), '{"lthr":168}');
+  assert.equal(local.getItem('training-bricks.profile'), '{"lthr":168}');
   settings.set('tab', 'run');
   assert.equal(settings.get('tab'), 'run');
   settings.remove('tab');
@@ -41,8 +41,8 @@ test('settings: fallbacks when unset', () => withStores(() => {
 
 test('settings: session values go to sessionStorage', () => withStores((local, session) => {
   settings.set('loadRetry', 1);
-  assert.equal(session.getItem('brickwise.loadRetry'), '1');
-  assert.equal(local.getItem('brickwise.loadRetry'), null);
+  assert.equal(session.getItem('training-bricks.loadRetry'), '1');
+  assert.equal(local.getItem('training-bricks.loadRetry'), null);
   settings.remove('loadRetry');
   assert.equal(session.map.size, 0);
 }));

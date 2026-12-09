@@ -81,7 +81,7 @@ function uploadMeta() {
   const how = session.hrOn ? 'ERG with the watts steered by HR' : 'ERG';
   return {
     name: session.event ? `${session.event.name} (trainer)` : 'Trainer ride',
-    description: `${dev?.info?.name || dev?.descriptor?.name || 'Smart trainer'} controlled by Brickwise (${how}).`,
+    description: `${dev?.info?.name || dev?.descriptor?.name || 'Smart trainer'} controlled by Training Bricks (${how}).`,
     device_name: dev?.descriptor?.name ?? 'Smart trainer',
   };
 }

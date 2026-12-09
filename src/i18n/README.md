@@ -11,7 +11,7 @@ English (`en.js`) is the source and the fallback: every key exists there. Other 
 
 ## Choosing the language
 
-1. A language chosen in Configuration is saved (`brickwise.lang`) and always wins.
+1. A language chosen in Configuration is saved (`training-bricks.lang`) and always wins.
 2. The default choice, **System**, follows the browser (which usually follows the operating system): `detect.js` walks `navigator.languages` and takes the first supported language, exactly or by its base language (`es-MX` → `es`, `fr-CA` → `fr`); with none, English. It follows the browser again when its language changes (`languagechange`).
 3. Regional variants share their base dictionary.
 
@@ -28,7 +28,7 @@ English (`en.js`) is the source and the fallback: every key exists there. Other 
 - The Debug tab's device tables and every log line (Debug log, session and device logs): they are diagnostics, read in English in bug reports.
 - The name and description of activities uploaded to Intervals.icu.
 
-- Brand and product names (Brickwise, Intervals.icu, NordicTrack…), and names that come from Intervals.icu or the library (workout names and descriptions).
+- Brand and product names (Training Bricks, Intervals.icu, NordicTrack…), and names that come from Intervals.icu or the library (workout names and descriptions).
 - Acronyms athletes use as they are: FTP, LTHR, HRV, DFA α1, VT1/VT2, ERG, TCX, CSV, HRM.
 - Units are keys (`units.*`), so a language can decide spacing.
 

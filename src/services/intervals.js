@@ -113,10 +113,10 @@ export async function getSportSettings() {
 /** Uploads a FIT file (export/fit.js) as an activity. `meta`: name, description, external_id, paired_event_id. */
 export async function uploadFit(fit, meta) {
   const form = new FormData();
-  form.append('file', new Blob([fit], { type: 'application/octet-stream' }), 'brickwise.fit');
+  form.append('file', new Blob([fit], { type: 'application/octet-stream' }), 'training-bricks.fit');
   return request('/activities', {
     method: 'POST',
-    query: { device_name: 'Brickwise', ...meta }, // meta.device_name: the treadmill or trainer used
+    query: { device_name: 'Training Bricks', ...meta }, // meta.device_name: the treadmill or trainer used
     body: form,
   });
 }

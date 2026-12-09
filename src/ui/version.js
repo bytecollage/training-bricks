@@ -7,7 +7,7 @@ import { $ } from '../lib/dom.js';
 import { every } from '../lib/timer.js';
 import { formatAgo, formatStamp } from '../i18n/format.js';
 
-const REPO = 'https://github.com/training-bricks/training-bricks.github.io';
+const REPO = 'https://github.com/bytecollage/training-bricks';
 const REFRESH_MS = 60_000;
 
 /** What the card says about a version. */

@@ -80,7 +80,7 @@ test('fit: a treadmill run has one lap per step, its step indexes, intensities a
   assert.deepEqual([session[5], session[6], session[26]], [1, 1, 4]);
   assert.equal(of(m, 0)[0][0], 4, 'an activity file');
   assert.equal(of(m, 34)[0][1], 1, 'one session');
-  assert.deepEqual(of(m, 23).map((d) => d[27]), ['Brickwise', 'EXP 5i']);
+  assert.deepEqual(of(m, 23).map((d) => d[27]), ['Training Bricks', 'EXP 5i']);
   assert.equal(of(m, 12)[0][3], 'Z2 run');
 });
 
