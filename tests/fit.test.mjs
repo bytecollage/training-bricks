@@ -130,6 +130,14 @@ test('fit: a pause stops the timer and is not counted', () => {
   assert.equal(session[7], 189000, 'elapsed includes the pause');
 });
 
+test('fit: a treadmill walk is walking + indoor walking, so Intervals.icu files it as a Walk', () => {
+  const m = decodeFit(buildFit(runSamples(), { sport: 'run', walk: true, steps: STEPS }));
+  const session = of(m, 18)[0];
+  assert.deepEqual([session[5], session[6]], [11, 27]);
+  assert.ok(of(m, 19).every((l) => l[25] === 11 && l[39] === 27), 'every lap too');
+  assert.equal(of(m, 12)[0][3], 'Walk');
+});
+
 test('fit: a ride is cycling + virtual, with power and cadence', () => {
   const samples = Array.from({ length: 61 }, (_, i) => ({ t: T0 + i * 1000, elapsed: i, distance: i * 8, speed: 28.8, hr: null, power: 150 + i, cadence: 90, step: 1 }));
   const m = decodeFit(buildFit(samples, { sport: 'ride', steps: [{ kind: 'Work', zone: 2 }] }));

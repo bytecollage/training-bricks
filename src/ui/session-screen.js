@@ -248,7 +248,7 @@ export function wireSessionButtons(el, { sport, endNote, upload, note }) {
     download(`training-bricks-${fileStamp()}.csv`, samplesToCsv(session.samples), 'text/csv');
     session.exported = true;
   };
-  const fitFile = (meta) => buildFit(session.samples, { sport, steps: session.steps, name: meta.name, deviceName: meta.device_name });
+  const fitFile = (meta) => buildFit(session.samples, { sport, walk: intervals.isWalkType(session.event?.type), steps: session.steps, name: meta.name, deviceName: meta.device_name });
   el.fit.onclick = () => {
     el.menu.hidePopover();
     download(`training-bricks-${fileStamp()}.fit`, fitFile(upload()), 'application/vnd.ant.fit');
