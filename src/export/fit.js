@@ -29,6 +29,7 @@ const MSG = { fileId: 0, sport: 12, session: 18, lap: 19, record: 20, event: 21,
 // Field values of the FIT profile
 const SPORT = {
   run: { sport: 1, subSport: 1 },     // running, treadmill
+  walk: { sport: 11, subSport: 27 },  // walking, indoor_walking (Intervals.icu: Walk)
   ride: { sport: 2, subSport: 58 },   // cycling, virtual_activity (Intervals.icu: VirtualRide)
 };
 const INTENSITY = { active: 0, rest: 1, warmup: 2, cooldown: 3 };
@@ -164,14 +165,15 @@ function totals(samples) {
 
 /**
  * @param samples  session samples
- * @param opts.sport 'run' | 'ride'; opts.steps the workout's steps (samples point to them, from 1)
+ * @param opts.sport 'run' | 'ride'; opts.walk a treadmill walk (sport 'run'); opts.steps the workout's steps (samples point to them, from 1)
  * @param opts.name the workout; opts.deviceName the treadmill or trainer used
  * @returns {Uint8Array} the .fit file
  */
-export function buildFit(samples, { sport = 'run', steps = [], name = null, deviceName = null } = {}) {
+export function buildFit(samples, { sport = 'run', walk = false, steps = [], name = null, deviceName = null } = {}) {
   if (!samples.length) throw new Error('No samples to export');
   const ride = sport === 'ride';
-  const { sport: fitSport, subSport } = SPORT[ride ? 'ride' : 'run'];
+  const kind = ride ? 'ride' : walk ? 'walk' : 'run';
+  const { sport: fitSport, subSport } = SPORT[kind];
   const start = samples[0].t;
   const end = samples.at(-1).t;
   const w = new FitWriter();
@@ -185,7 +187,7 @@ export function buildFit(samples, { sport = 'run', steps = [], name = null, devi
   ]);
   device(0, 'Training Bricks');
   if (deviceName) device(1, deviceName);
-  w.message(MSG.sport, [[0, ENUM, fitSport], [1, ENUM, subSport], [3, STRING, name ?? (ride ? 'Ride' : 'Run')]]);
+  w.message(MSG.sport, [[0, ENUM, fitSport], [1, ENUM, subSport], [3, STRING, name ?? { ride: 'Ride', walk: 'Walk', run: 'Run' }[kind]]]);
 
   const timerEvent = (ms, type) => w.message(MSG.event, [[253, UINT32, fitTime(ms)], [0, ENUM, EVENT.timer], [1, ENUM, type]]);
   timerEvent(start, EVENT_TYPE.start);

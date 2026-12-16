@@ -191,9 +191,11 @@ test('Z2 walk by incline: HR target moved by the incline, speed fixed', () => {
   assert.equal(inclineStep(0.5), 1);
 });
 
-test('sportOf: runs and rides from Intervals.icu, other sports skipped', () => {
+test('sportOf: runs, walks and rides from Intervals.icu, other sports skipped', () => {
   assert.equal(sportOf('Run'), 'run');
   assert.equal(sportOf('VirtualRun'), 'run');
+  assert.equal(sportOf('Walk'), 'run');
+  assert.equal(sportOf('Hike'), 'run');
   assert.equal(sportOf('Ride'), 'ride');
   assert.equal(sportOf('VirtualRide'), 'ride');
   assert.equal(sportOf('Swim'), null);

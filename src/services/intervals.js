@@ -13,10 +13,16 @@ const ROOT = 'https://intervals.icu/api/v1';
 const API = `${ROOT}/athlete/0`;
 const RUN_TYPES = new Set(['Run', 'VirtualRun', 'TrailRun']);
 const RIDE_TYPES = new Set(['Ride', 'VirtualRide', 'GravelRide', 'MountainBikeRide']);
+// Walks also go on the treadmill. Kept out of RUN_TYPES so a Walk sport-settings
+// entry never replaces the running zones.
+const WALK_TYPES = new Set(['Walk', 'Hike']);
 
-/** 'run' | 'ride' | null for an Intervals.icu activity type. */
+/** Whether an Intervals.icu activity type is a walk: it is uploaded as one. */
+export const isWalkType = (type) => WALK_TYPES.has(type);
+
+/** 'run' (treadmill: runs and walks) | 'ride' | null for an Intervals.icu activity type. */
 export function sportOf(type) {
-  if (RUN_TYPES.has(type)) return 'run';
+  if (RUN_TYPES.has(type) || WALK_TYPES.has(type)) return 'run';
   if (RIDE_TYPES.has(type)) return 'ride';
   return null;
 }
@@ -85,7 +91,7 @@ export async function getWellness(oldest, newest) {
   };
 }
 
-/** Planned runs and rides between two dates (YYYY-MM-DD), with resolved steps. */
+/** Planned runs, walks and rides between two dates (YYYY-MM-DD), with resolved steps. */
 export async function getWorkouts(oldest, newest) {
   const events = await request('/events', { query: { oldest, newest, category: 'WORKOUT', resolve: 'true' } });
   return (events || [])
